@@ -364,7 +364,10 @@ select:focus {
 
 .body-canvas {
   min-height: 720px;
-  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
   border-radius: var(--radius);
   background:
     radial-gradient(circle at 50% 34%, rgba(150, 52, 36, 0.08), transparent 24rem),
@@ -375,8 +378,13 @@ select:focus {
 .body-svg {
   display: block;
   width: 100%;
-  min-width: 760px;
+  max-width: 100%;
+  min-width: 0;
   height: auto;
+}
+
+.body-map-svg {
+  flex: 0 1 auto;
 }
 
 .body-map-image {
@@ -398,6 +406,7 @@ select:focus {
   fill: rgba(150, 52, 36, 0);
   stroke: rgba(150, 52, 36, 0);
   stroke-width: 5;
+  vector-effect: non-scaling-stroke;
   transition:
     fill 0.18s ease,
     stroke 0.18s ease;
@@ -410,8 +419,9 @@ select:focus {
 }
 
 .region-hotspot.is-selected rect {
-  fill: rgba(150, 52, 36, 0.11);
+  fill: rgba(150, 52, 36, 0.08);
   stroke: var(--hospital-red);
+  stroke-width: 6;
 }
 
 .connector-lines path {

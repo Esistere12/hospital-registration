@@ -147,7 +147,7 @@ const bodyRegions = [
     y: 309,
     w: 230,
     h: 112,
-    departments: ["neurology", "neurosurgery", "ophthalmology"]
+    departments: ["neurology", "neurosurgery", "ophthalmology", "rehabilitation", "painMedicine", "psychiatry"]
   },
   {
     id: "ent",
@@ -160,7 +160,7 @@ const bodyRegions = [
     y: 162,
     w: 264,
     h: 109,
-    departments: ["ent", "stomatology"]
+    departments: ["ent", "stomatology", "allergy", "plasticSurgery"]
   },
   {
     id: "heart",
@@ -173,7 +173,7 @@ const bodyRegions = [
     y: 358,
     w: 264,
     h: 111,
-    departments: ["cardiology", "cardiacSurgery", "thoracicSurgery"]
+    departments: ["cardiology", "cardiacSurgery", "thoracicSurgery", "emergencyMedicine", "geriatrics", "rehabilitation"]
   },
   {
     id: "lung",
@@ -186,7 +186,7 @@ const bodyRegions = [
     y: 529,
     w: 264,
     h: 111,
-    departments: ["respiratory", "thoracicSurgery"]
+    departments: ["respiratory", "thoracicSurgery", "allergy", "infectiousDisease", "emergencyMedicine"]
   },
   {
     id: "digestive",
@@ -199,7 +199,7 @@ const bodyRegions = [
     y: 711,
     w: 264,
     h: 111,
-    departments: ["gastroenterology", "generalSurgery"]
+    departments: ["gastroenterology", "generalSurgery", "hepatobiliarySurgery", "colorectalSurgery", "clinicalNutrition", "oncology", "tcm"]
   },
   {
     id: "kidney",
@@ -209,10 +209,10 @@ const bodyRegions = [
     descCn: "尿频、尿痛、肾脏和泌尿系统问题，可选择肾内科或泌尿外科。",
     descEn: "For kidney and urinary symptoms, choose nephrology or urology.",
     x: 929,
-    y: 884,
+    y: 916,
     w: 264,
     h: 112,
-    departments: ["nephrology", "urology"]
+    departments: ["nephrology", "urology", "andrology", "infectiousDisease", "geriatrics"]
   },
   {
     id: "endocrine",
@@ -225,7 +225,7 @@ const bodyRegions = [
     y: 133,
     w: 257,
     h: 115,
-    departments: ["endocrinology"]
+    departments: ["endocrinology", "thyroidBreastSurgery", "clinicalNutrition", "tcm"]
   },
   {
     id: "skin",
@@ -238,7 +238,7 @@ const bodyRegions = [
     y: 506,
     w: 230,
     h: 116,
-    departments: ["dermatology"]
+    departments: ["dermatology", "allergy", "plasticSurgery", "burnWound", "tcm"]
   },
   {
     id: "blood",
@@ -251,7 +251,7 @@ const bodyRegions = [
     y: 718,
     w: 230,
     h: 110,
-    departments: ["hematology", "rheumatology"]
+    departments: ["hematology", "rheumatology", "oncology", "infectiousDisease", "tcm"]
   },
   {
     id: "leg",
@@ -261,10 +261,10 @@ const bodyRegions = [
     descCn: "关节、脊柱、运动损伤、腿部疼痛等，可选择骨科相关科室。",
     descEn: "For joints, spine, sports injury, or leg pain.",
     x: 58,
-    y: 927,
+    y: 959,
     w: 230,
     h: 111,
-    departments: ["orthopedics", "sportsMedicine", "vascularSurgery"]
+    departments: ["orthopedics", "sportsMedicine", "vascularSurgery", "rehabilitation", "painMedicine", "handSurgery", "plasticSurgery"]
   }
 ];
 
@@ -492,6 +492,211 @@ const departmentGroups = {
       ["运动医学普通门诊", "Sports Medicine Clinic"],
       ["膝肩关节损伤门诊", "Knee and Shoulder Injury Clinic"],
       ["康复评估门诊", "Rehabilitation Assessment Clinic"]
+    ]
+  },
+  rehabilitation: {
+    cn: "康复医学科",
+    en: "Rehabilitation Medicine",
+    locationCn: "D楼康复诊区 二层",
+    locationEn: "2F, Building D Rehabilitation Area",
+    clinics: [
+      ["康复医学科普通门诊", "Rehabilitation Medicine Clinic"],
+      ["脑卒中康复门诊", "Stroke Rehabilitation Clinic"],
+      ["骨关节康复门诊", "Orthopedic Rehabilitation Clinic"],
+      ["心肺康复门诊", "Cardiopulmonary Rehabilitation Clinic"],
+      ["颈肩腰腿痛康复门诊", "Neck, Shoulder, Back and Leg Pain Rehabilitation Clinic"]
+    ]
+  },
+  painMedicine: {
+    cn: "疼痛科",
+    en: "Pain Medicine",
+    locationCn: "D楼综合诊区 三层",
+    locationEn: "3F, Building D General Clinic Area",
+    clinics: [
+      ["疼痛科普通门诊", "Pain Medicine Clinic"],
+      ["颈肩腰腿痛门诊", "Neck, Shoulder, Back and Leg Pain Clinic"],
+      ["神经痛专病门诊", "Neuralgia Clinic"],
+      ["带状疱疹后神经痛门诊", "Postherpetic Neuralgia Clinic"]
+    ]
+  },
+  psychiatry: {
+    cn: "心理医学科",
+    en: "Psychological Medicine",
+    locationCn: "D楼综合诊区 四层",
+    locationEn: "4F, Building D General Clinic Area",
+    clinics: [
+      ["心理医学科普通门诊", "Psychological Medicine Clinic"],
+      ["睡眠障碍门诊", "Sleep Disorder Clinic"],
+      ["焦虑抑郁门诊", "Anxiety and Depression Clinic"],
+      ["记忆与认知评估门诊", "Memory and Cognitive Assessment Clinic"]
+    ]
+  },
+  allergy: {
+    cn: "变态反应科",
+    en: "Allergy Medicine",
+    locationCn: "A楼内科诊区 三层",
+    locationEn: "3F, Building A Internal Medicine Area",
+    clinics: [
+      ["过敏性鼻炎门诊", "Allergic Rhinitis Clinic"],
+      ["哮喘与过敏门诊", "Asthma and Allergy Clinic"],
+      ["荨麻疹专病门诊", "Urticaria Clinic"],
+      ["食物药物过敏门诊", "Food and Drug Allergy Clinic"]
+    ]
+  },
+  infectiousDisease: {
+    cn: "感染科",
+    en: "Infectious Disease",
+    locationCn: "A楼内科诊区 五层",
+    locationEn: "5F, Building A Internal Medicine Area",
+    clinics: [
+      ["感染科普通门诊", "Infectious Disease Clinic"],
+      ["发热门诊随访", "Fever Clinic Follow-up"],
+      ["肝炎门诊", "Hepatitis Clinic"],
+      ["复杂感染门诊", "Complex Infection Clinic"]
+    ]
+  },
+  emergencyMedicine: {
+    cn: "急诊医学科",
+    en: "Emergency Medicine",
+    locationCn: "急诊楼 一层",
+    locationEn: "1F, Emergency Building",
+    clinics: [
+      ["急诊内科", "Emergency Internal Medicine"],
+      ["急诊外科", "Emergency Surgery"],
+      ["胸痛中心", "Chest Pain Center"],
+      ["卒中中心", "Stroke Center"]
+    ]
+  },
+  geriatrics: {
+    cn: "老年医学科",
+    en: "Geriatrics",
+    locationCn: "A楼内科诊区 五层",
+    locationEn: "5F, Building A Internal Medicine Area",
+    clinics: [
+      ["老年医学科普通门诊", "Geriatrics Clinic"],
+      ["老年心脑血管门诊", "Geriatric Cardiovascular and Cerebrovascular Clinic"],
+      ["老年慢病管理门诊", "Geriatric Chronic Disease Management Clinic"],
+      ["老年综合评估门诊", "Comprehensive Geriatric Assessment Clinic"]
+    ]
+  },
+  hepatobiliarySurgery: {
+    cn: "肝胆胰外科",
+    en: "Hepatobiliary and Pancreatic Surgery",
+    locationCn: "B楼外科诊区 二层",
+    locationEn: "2F, Building B Surgical Area",
+    clinics: [
+      ["肝胆胰外科普通门诊", "Hepatobiliary and Pancreatic Surgery Clinic"],
+      ["胆囊结石门诊", "Gallstone Clinic"],
+      ["肝脏肿瘤门诊", "Liver Tumor Surgery Clinic"],
+      ["胰腺疾病门诊", "Pancreatic Disease Clinic"]
+    ]
+  },
+  colorectalSurgery: {
+    cn: "结直肠肛门外科",
+    en: "Colorectal and Anal Surgery",
+    locationCn: "B楼外科诊区 二层",
+    locationEn: "2F, Building B Surgical Area",
+    clinics: [
+      ["结直肠外科普通门诊", "Colorectal Surgery Clinic"],
+      ["肛肠疾病门诊", "Anorectal Disease Clinic"],
+      ["便秘专病门诊", "Constipation Clinic"],
+      ["结直肠肿瘤门诊", "Colorectal Tumor Clinic"]
+    ]
+  },
+  clinicalNutrition: {
+    cn: "临床营养科",
+    en: "Clinical Nutrition",
+    locationCn: "A楼综合诊区 二层",
+    locationEn: "2F, Building A General Clinic Area",
+    clinics: [
+      ["营养科普通门诊", "Clinical Nutrition Clinic"],
+      ["糖尿病营养门诊", "Diabetes Nutrition Clinic"],
+      ["肿瘤营养门诊", "Oncology Nutrition Clinic"],
+      ["体重管理门诊", "Weight Management Clinic"]
+    ]
+  },
+  oncology: {
+    cn: "肿瘤科",
+    en: "Oncology",
+    locationCn: "A楼内科诊区 五层",
+    locationEn: "5F, Building A Internal Medicine Area",
+    clinics: [
+      ["肿瘤科普通门诊", "Oncology Clinic"],
+      ["消化道肿瘤门诊", "Gastrointestinal Tumor Clinic"],
+      ["肺部肿瘤门诊", "Lung Tumor Clinic"],
+      ["肿瘤综合治疗门诊", "Comprehensive Cancer Treatment Clinic"]
+    ]
+  },
+  tcm: {
+    cn: "中医科",
+    en: "Traditional Chinese Medicine",
+    locationCn: "D楼中医诊区 二层",
+    locationEn: "2F, Building D TCM Area",
+    clinics: [
+      ["中医科普通门诊", "TCM General Clinic"],
+      ["中医脾胃病门诊", "TCM Digestive Disease Clinic"],
+      ["中医皮肤病门诊", "TCM Dermatology Clinic"],
+      ["针灸推拿门诊", "Acupuncture and Tuina Clinic"]
+    ]
+  },
+  thyroidBreastSurgery: {
+    cn: "甲状腺乳腺外科",
+    en: "Thyroid and Breast Surgery",
+    locationCn: "B楼外科诊区 二层",
+    locationEn: "2F, Building B Surgical Area",
+    clinics: [
+      ["甲状腺乳腺外科普通门诊", "Thyroid and Breast Surgery Clinic"],
+      ["甲状腺结节门诊", "Thyroid Nodule Clinic"],
+      ["乳腺疾病门诊", "Breast Disease Clinic"],
+      ["乳腺肿瘤门诊", "Breast Tumor Clinic"]
+    ]
+  },
+  andrology: {
+    cn: "男科",
+    en: "Andrology",
+    locationCn: "B楼泌尿男科诊区 二层",
+    locationEn: "2F, Building B Urology and Andrology Area",
+    clinics: [
+      ["男科普通门诊", "Andrology Clinic"],
+      ["前列腺炎门诊", "Prostatitis Clinic"],
+      ["男性生殖健康门诊", "Male Reproductive Health Clinic"],
+      ["性功能障碍门诊", "Sexual Dysfunction Clinic"]
+    ]
+  },
+  plasticSurgery: {
+    cn: "整形外科",
+    en: "Plastic Surgery",
+    locationCn: "B楼外科诊区 四层",
+    locationEn: "4F, Building B Surgical Area",
+    clinics: [
+      ["整形外科普通门诊", "Plastic Surgery Clinic"],
+      ["瘢痕修复门诊", "Scar Revision Clinic"],
+      ["体表肿物门诊", "Superficial Mass Clinic"],
+      ["医学美容门诊", "Medical Aesthetic Clinic"]
+    ]
+  },
+  burnWound: {
+    cn: "烧伤与创面修复科",
+    en: "Burn and Wound Repair",
+    locationCn: "B楼外科诊区 四层",
+    locationEn: "4F, Building B Surgical Area",
+    clinics: [
+      ["创面修复普通门诊", "Wound Repair Clinic"],
+      ["慢性创面门诊", "Chronic Wound Clinic"],
+      ["烧伤瘢痕门诊", "Burn Scar Clinic"],
+      ["糖尿病足门诊", "Diabetic Foot Clinic"]
+    ]
+  },
+  handSurgery: {
+    cn: "手外科",
+    en: "Hand Surgery",
+    locationCn: "B楼外科诊区 三层",
+    locationEn: "3F, Building B Surgical Area",
+    clinics: [
+      ["手外科普通门诊", "Hand Surgery Clinic"],
+      ["腕管综合征门诊", "Carpal Tunnel Syndrome Clinic"],
+      ["手部创伤门诊", "Hand Trauma Clinic"],
+      ["周围神经损伤门诊", "Peripheral Nerve Injury Clinic"]
     ]
   },
   vascularSurgery: {
