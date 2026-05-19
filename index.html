@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>上海市第一人民医院自助预约挂号</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <div class="brand">
+          <img class="brand-logo" src="assets/hospital-logo.jpg" alt="上海市第一人民医院院徽" />
+          <div>
+            <div class="brand-title" data-i18n="hospitalName">上海市第一人民医院</div>
+            <div class="brand-subtitle" data-i18n="hospitalSub">Shanghai General Hospital</div>
+          </div>
+        </div>
+        <button class="language-toggle" id="languageToggle" type="button" aria-label="Change language">
+          <span class="lang-current">中文</span>
+          <span class="lang-divider">/</span>
+          <span>EN</span>
+        </button>
+      </header>
+
+      <main>
+        <nav class="progress" aria-label="progress">
+          <button class="progress-step is-active" type="button" data-step-target="patient">
+            <span>1</span>
+            <strong data-i18n="stepPatient">患者信息</strong>
+          </button>
+          <button class="progress-step" type="button" data-step-target="body">
+            <span>2</span>
+            <strong data-i18n="stepBody">部位选择</strong>
+          </button>
+          <button class="progress-step" type="button" data-step-target="department">
+            <span>3</span>
+            <strong data-i18n="stepDept">选择科室</strong>
+          </button>
+          <button class="progress-step" type="button" data-step-target="ticket">
+            <span>4</span>
+            <strong data-i18n="stepTicket">挂号凭条</strong>
+          </button>
+        </nav>
+
+        <section class="view is-active" id="patientView" data-view="patient" aria-labelledby="patientTitle">
+          <div class="hero-panel">
+            <p class="eyebrow" data-i18n="selfService">Self Service Appointment Registration</p>
+            <h1 id="patientTitle" data-i18n="patientTitle">请填写您的信息</h1>
+            <p data-i18n="patientLead">用于生成本次模拟预约挂号凭条，信息仅保存在当前浏览器页面中。</p>
+          </div>
+
+          <form class="patient-form" id="patientForm" novalidate>
+            <label class="field">
+              <span data-i18n="name">姓名</span>
+              <input id="patientName" name="name" type="text" autocomplete="name" data-i18n-placeholder="namePlaceholder" placeholder="请输入您的姓名" />
+              <small class="error" data-error-for="name"></small>
+            </label>
+            <label class="field">
+              <span data-i18n="gender">性别</span>
+              <select id="patientGender" name="gender">
+                <option value="" data-i18n="selectGender">请选择性别</option>
+                <option value="male" data-i18n="male">男</option>
+                <option value="female" data-i18n="female">女</option>
+                <option value="other" data-i18n="otherGender">其他</option>
+              </select>
+              <small class="error" data-error-for="gender"></small>
+            </label>
+            <label class="field">
+              <span data-i18n="age">年龄</span>
+              <input id="patientAge" name="age" type="number" min="0" max="120" inputmode="numeric" data-i18n-placeholder="agePlaceholder" placeholder="请输入年龄" />
+              <small class="error" data-error-for="age"></small>
+            </label>
+            <label class="field">
+              <span data-i18n="visitDate">就诊日期</span>
+              <input id="visitDate" name="visitDate" type="date" />
+              <small class="error" data-error-for="visitDate"></small>
+            </label>
+            <label class="field field-wide">
+              <span data-i18n="cardNo">就诊卡号</span>
+              <input id="cardNo" name="cardNo" type="text" inputmode="numeric" data-i18n-placeholder="cardPlaceholder" placeholder="请输入就诊卡号" />
+              <small class="error" data-error-for="cardNo"></small>
+            </label>
+            <button class="primary-action field-wide" type="submit" data-i18n="nextBody">下一步：选择部位</button>
+          </form>
+        </section>
+
+        <section class="view" id="bodyView" data-view="body" aria-labelledby="bodyTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow" data-i18n="bodyEyebrow">Body Guide</p>
+              <h2 id="bodyTitle" data-i18n="bodyTitle">请选择就诊部位</h2>
+            </div>
+            <button class="ghost-action" type="button" data-nav="patient" data-i18n="backEdit">返回修改信息</button>
+          </div>
+
+          <div class="body-layout">
+            <div class="body-canvas" aria-label="Interactive human body map">
+              <svg class="body-svg body-map-svg" viewBox="0 0 1254 1254" role="img" aria-labelledby="bodySvgTitle">
+                <title id="bodySvgTitle">Interactive anatomical body and department map</title>
+                <image class="body-map-image" href="assets/body-system-map.png" x="0" y="0" width="1254" height="1254" preserveAspectRatio="xMidYMid meet" />
+                <defs>
+                  <linearGradient id="skinFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#fafdfe" />
+                    <stop offset="1" stop-color="#e7f0f2" />
+                  </linearGradient>
+                  <linearGradient id="bodyBlue" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#c5dce5" />
+                    <stop offset="1" stop-color="#8fb0bf" />
+                  </linearGradient>
+                  <linearGradient id="organRed" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#e99590" />
+                    <stop offset="1" stop-color="#bf443c" />
+                  </linearGradient>
+                  <linearGradient id="organWarm" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#f0b884" />
+                    <stop offset="1" stop-color="#c5684f" />
+                  </linearGradient>
+                  <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#6e1f18" flood-opacity="0.13" />
+                  </filter>
+                </defs>
+
+                <g class="connector-lines">
+                  <path d="M278 76H448V258" />
+                  <path d="M278 196H430V168" />
+                  <path d="M278 322H360V462" />
+                  <path d="M278 448H428V550" />
+                  <path d="M278 812H432V858" />
+                  <path d="M682 136H524V196" />
+                  <path d="M682 276H536V386" />
+                  <path d="M682 416H548V388" />
+                  <path d="M682 556H538V516" />
+                  <path d="M682 696H536V668" />
+                </g>
+
+                <g class="human" filter="url(#softShadow)">
+                  <path class="body-outline" d="M480 76c54 0 92 41 92 94 0 57-37 94-92 94s-92-37-92-94c0-53 38-94 92-94Z" />
+                  <path class="body-outline" d="M424 259c-18 24-43 45-72 65-34 25-72 55-104 88-13 14-13 37 1 50 14 14 36 13 52-1 29-24 61-48 90-72l19 86-26 160-52 289c-4 22 11 43 33 46 21 3 40-10 46-30l67-282 67 282c6 20 25 33 46 30 22-3 37-24 33-46l-52-289-26-160 19-86c29 24 61 48 90 72 16 14 38 15 52 1 14-13 14-36 1-50-32-33-70-63-104-88-29-20-54-41-72-65-22-29-45-42-103-42s-81 13-103 42Z" />
+                  <path class="neck" d="M446 241h68l-9 76h-50l-9-76Z" />
+                  <path class="torso-guide" d="M410 321c40 32 99 32 140 0M390 500c51 38 129 38 180 0M421 638c38 25 81 25 118 0" />
+                  <path class="spine" d="M480 260v408" />
+                  <path class="rib" d="M480 330c-34 4-60 22-78 50M480 330c34 4 60 22 78 50M480 380c-38 4-68 24-91 60M480 380c38 4 68 24 91 60" />
+                  <path class="leg-line" d="M452 676c-15 88-29 180-43 274M508 676c15 88 29 180 43 274" />
+                </g>
+
+                <g class="organs">
+                  <path class="organ brain" d="M424 138c9-23 37-32 57-22 18-14 51-5 58 16 24 2 38 26 26 46 8 24-13 48-39 42-17 18-51 17-66-2-25 6-49-14-43-40-14-9-13-29 7-40Z" />
+                  <path class="brain-line" d="M439 160c20-12 42-11 58 1M426 184c24-12 58-13 91 0M455 208c19 8 43 8 61-2" />
+                  <path class="organ ent" d="M501 181c17 14 23 35 12 54-5 9-12 15-21 20-15-22-11-54 9-74Z" />
+                  <path class="organ thyroid" d="M450 260c18-17 40-5 30 24-12 27-43 17-30-24Zm60 24c-10-29 12-41 30-24 13 41-18 51-30 24Z" />
+                  <path class="trachea" d="M480 280v116M461 304c15 9 23 9 38 0M461 336c15 9 23 9 38 0M461 368c15 9 23 9 38 0" />
+                  <path class="organ lung-left" d="M422 315c-40 12-62 71-59 123 2 38 18 67 45 81 35-19 56-64 63-116 7-48-8-77-49-88Z" />
+                  <path class="organ lung-right" d="M538 315c40 12 62 71 59 123-2 38-18 67-45 81-35-19-56-64-63-116-7-48 8-77 49-88Z" />
+                  <path class="lung-veins" d="M421 353c20 20 29 55 26 100M538 353c-20 20-29 55-26 100M455 374c-12 26-24 44-41 60M505 374c12 26 24 44 41 60" />
+                  <path class="diaphragm" d="M384 508c45 31 146 31 192 0" />
+                  <path class="organ heart" d="M498 386c-20-23-50-18-64 6-15 27 4 61 30 82 13 10 26 18 38 31 12-15 27-28 43-45 31-35 10-88-31-72-6 2-11 5-16 10Z" />
+                  <path class="heart-line" d="M494 407c16 22 12 48 4 78M466 441h54" />
+                  <path class="organ kidney-left" d="M411 548c-30-18-30-67 0-88 40 12 48 68 0 88Z" />
+                  <path class="organ kidney-right" d="M549 548c30-18 30-67 0-88-40 12-48 68 0 88Z" />
+                  <path class="ureter" d="M416 548c5 39 22 73 48 102M544 548c-5 39-22 73-48 102" />
+                  <path class="organ liver" d="M389 493c54-25 112-21 145 8-14 43-68 68-122 52-31-10-39-31-23-60Z" />
+                  <path class="organ gallbladder" d="M492 540c12 9 11 27-1 36-14-7-17-27 1-36Z" />
+                  <path class="organ stomach" d="M536 492c35 5 57 34 53 68-3 29-25 54-53 58-22 3-43-11-47-32-4-22 12-39 32-50 20-12 22-27 15-44Z" />
+                  <path class="organ spleen" d="M583 517c22 8 31 35 15 54-24-4-36-33-15-54Z" />
+                  <path class="pancreas" d="M438 570c45-19 94-22 139-7" />
+                  <path class="organ large-intestine" d="M405 600c50-36 104-36 151 0 28 22 33 70 18 108-14 36-51 62-94 62s-80-26-94-62c-15-38-10-86 19-108Zm24 40c-13 18-13 49 1 68 19 27 81 27 100 0 14-19 14-50 1-68-24-16-78-16-102 0Z" />
+                  <path class="small-intestine" d="M432 637c27 12 68 12 96 0M422 675c34 15 82 15 116 0M437 713c25 12 62 12 86 0" />
+                  <path class="organ bladder" d="M458 773c10-24 34-24 44 0 13 30-1 55-22 55s-35-25-22-55Z" />
+                  <path class="organ leg-muscle" d="M427 746c27 58 25 131 1 205-39-55-42-145-1-205Zm106 0c-27 58-25 131-1 205 39-55 42-145 1-205Z" />
+                </g>
+
+                <g id="regionButtons"></g>
+              </svg>
+            </div>
+            <div class="mobile-region-grid" id="mobileRegionGrid" aria-label="Body area shortcuts"></div>
+            <aside class="selected-region-panel">
+              <p class="eyebrow" data-i18n="selectedRegion">Selected Area</p>
+              <h3 id="selectedRegionTitle" data-i18n="chooseRegionTitle">点击人体信息框开始</h3>
+              <p id="selectedRegionText" data-i18n="chooseRegionText">请从头部、心脏、脾胃、腿部等大类中选择最接近症状的位置。</p>
+              <button class="primary-action" id="goDepartmentBtn" type="button" disabled data-i18n="goDept">查看相关科室</button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="departmentView" data-view="department" aria-labelledby="departmentTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow" id="departmentRegionLabel">Department</p>
+              <h2 id="departmentTitle" data-i18n="departmentTitle">选择科室</h2>
+            </div>
+            <button class="ghost-action" type="button" data-nav="body" data-i18n="backBody">返回部位选择</button>
+          </div>
+
+          <div class="department-shell">
+            <aside class="department-sidebar">
+              <div class="sidebar-title" data-i18n="relatedDept">相关科室</div>
+              <div id="departmentTabs" class="department-tabs" role="tablist"></div>
+            </aside>
+            <div class="clinic-panel">
+              <div class="clinic-toolbar">
+                <label class="search-box">
+                  <span aria-hidden="true">⌕</span>
+                  <input id="clinicSearch" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="科室 / 疾病 / 医生" />
+                </label>
+                <div class="location-chip" id="locationChip"></div>
+              </div>
+              <div id="clinicList" class="clinic-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="ticketView" data-view="ticket" aria-labelledby="ticketTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow" data-i18n="ticketEyebrow">Registration Voucher</p>
+              <h2 id="ticketTitle" data-i18n="ticketTitle">挂号凭条</h2>
+            </div>
+            <button class="ghost-action" type="button" data-nav="department" data-i18n="backDept">重新选择科室</button>
+          </div>
+
+          <div class="ticket-page">
+            <div class="ticket-paper" id="ticketPaper"></div>
+            <div class="ticket-actions">
+              <button class="secondary-action" type="button" id="restartBtn" data-i18n="restart">重新登记</button>
+              <button class="primary-action" type="button" id="printBtn" data-i18n="printTicket">打印 / 保存凭条</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
